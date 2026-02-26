@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <div class="container">
+        <input type="text" id="name" placeholder="Enter Name"><br>
+        <input type="text" id="dept" placeholder="Enter Department"><br>
+        <input type="text" id="grade" placeholder="Enter Grade"><br>
+        <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <table id="studentTable">
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Grade</th>
+        </tr>
+    </table>
+
+<script>
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let dept = document.getElementById("dept").value;
+    let grade = document.getElementById("grade").value;
+
+    if (name === "" || dept === "" || grade === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("studentTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = dept;
+    row.insertCell(2).innerHTML = grade;
+
+    // clear inputs
+    document.getElementById("name").value = "";
+    document.getElementById("dept").value = "";
+    document.getElementById("grade").value = "";
+}
+</script>
+
+</body>
+</html>
